@@ -21,29 +21,63 @@ public class Kafe28{
         System.out.println("==========================");
         System.out.println("Silakan pilih menu yang Anda inginkan");
     }
-    public static void main (String[] args) {
+    public static int hitungTotalHarga28(int pilihMenu, int banyakItem) {
+        int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+
+        int hargaTotal = hargaItems[pilihMenu - 1] * banyakItem;        
+        return hargaTotal;
+    }
+    public static int hitungDiskon28(int totalHarga, String kodePromo, boolean isMember) {
+        int diskon = 0;
+
+        if (kodePromo.equalsIgnoreCase("DISKON50")) {
+            diskon = 50;    
+        } else if (kodePromo.equalsIgnoreCase("DISKON30")) {
+            diskon = 30;
+        } else {
+            System.out.println("Kode promo tidak valid.");
+        }
+
+        if (isMember) {
+            diskon += totalHarga + 10; 
+        }
+
+        return totalHarga * diskon / 100;
+    }
+    public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        
-        System.out.print("Masukkan nama pelanggan: ");
-        String namaPelanggan = sc.nextLine();
 
-        System.out.print("Apakah Anda member? (y/n): ");
-        String jawab = sc.nextLine();
-        boolean member = jawab.equalsIgnoreCase("y");
+        boolean isMember = true; 
+        Menu("Andi", isMember, 10);
 
-        System.out.print("Masukkan jam kunjung (0-23): ");
-        int jam = sc.nextInt();
+        int totalHarga = 0;
 
-        Menu(namaPelanggan, member, jam );
+        while (true) {
+            System.out.print("\nMasukkan nomor menu yang ingin Anda pesan (0 untuk keluar): ");
+            int pilihMenu = sc.nextInt();
+
+            if (pilihMenu == 0) {
+                break;
+            }
+            if (pilihMenu < 1 || pilihMenu > 6) {
+                System.out.println("Menu tidak tersedia.");
+                continue;
+            }
+
+            System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+            int banyakItem = sc.nextInt();
+            totalHarga += hitungTotalHarga28(pilihMenu, banyakItem);
+        }
+
+        System.out.print("Masukkan kode promo (jika ada, ketik '0' jika tidak ada): ");
+        String kodePromo = sc.next();
+
+        int diskon = hitungDiskon28(totalHarga, kodePromo, isMember);
+        int totalAkhir = totalHarga - diskon;
+       
+        System.out.print("\nTotal harga untuk pesanan Anda: Rp " + totalHarga);
+        System.out.print("\nDiskon: Rp " + diskon);
+        System.out.print("\nTotal akhir: Rp " + totalAkhir);
         sc.close();
-    
-        String nama = "Andi";
-        ubahNama(nama);
-        System.out.println("di main: " + nama);
-    }
-    public static void ubahNama(String nama){
-        nama = "Tamu";
-        System.out.println("Di dalam fungsi: " + nama);
-    }
-    
+    }    
 }

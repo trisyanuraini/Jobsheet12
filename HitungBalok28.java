@@ -13,16 +13,18 @@ public class HitungBalok28 {
       return 2 * (hitungLuas(p, l) + hitungLuas(p, t) + hitungLuas(l, t));
     }
     public static void main(String[] args) {
-       int[][] balok = {{4, 3, 5}, {2, 2, 2}, {6, 5, 4}};
+       
+        int lp1 = 2*((4 * 3) + (4 * 5) + (3 * 5));
+        int vol1 = 4 * 3 * 5;
+        System.out.println("Balok 1: " + lp1 + "," + vol1);
 
-       for (int i = 0; i < balok.length; i++) {
-        int p = balok[i][0];
-        int l = balok[i][1];
-        int t = balok[i][2];
+        int lp2 = 2* ((2 * 2) + (6 * 4) + (2 * 4));
+        int vol2 = 2 * 2 * 4;
+        System.out.println("Balok 2: " + lp2 + "," + vol2);
 
-        System.out.println("Balok ke-" + (i + 1)+ "(" + p + " x " + l + " x " + t + ")");
-        System.out.println("Luas Permukaan: " + hitungLuasPermukaan(p, l, t));
-        System.out.println("Volume: " + hitungVolume(t, p, l));
-       }
+        int lp3 = 2* ((5 * 4) + (5 * 3) + (4 * 3));
+        int vol3 = 5 * 4 * 3;   
+        System.out.println("Balok 3: " + lp3 + "," + vol3);
+
   }
 }

@@ -9,25 +9,20 @@ public class HitungBalok28 {
         int Volume = hitungLuas(a,b) * tinggi;
         return Volume;
     }
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int p, l, t, L, vol;
-
-        System.out.print("Masukkan panjang balok: ");
-        p = sc.nextInt();
-
-        System.out.print("Masukkan lebar balok: ");
-        l = sc.nextInt();
-
-        System.out.print("Masukkan tinggi balok: ");
-        t = sc.nextInt();
-
-        L = hitungLuas(p, l);
-        System.out.println("Luas balok: " + L);
-        
-        vol = hitungVolume(t, p, l);
-        System.out.println("Volume balok: " + vol);
-
-        sc.close();
+     static int hitungLuasPermukaan(int p, int l, int t) {
+      return 2 * (hitungLuas(p, l) + hitungLuas(p, t) + hitungLuas(l, t));
     }
+    public static void main(String[] args) {
+       int[][] balok = {{4, 3, 5}, {2, 2, 2}, {6, 5, 4}};
+
+       for (int i = 0; i < balok.length; i++) {
+        int p = balok[i][0];
+        int l = balok[i][1];
+        int t = balok[i][2];
+
+        System.out.println("Balok ke-" + (i + 1)+ "(" + p + " x " + l + " x " + t + ")");
+        System.out.println("Luas Permukaan: " + hitungLuasPermukaan(p, l, t));
+        System.out.println("Volume: " + hitungVolume(t, p, l));
+       }
+  }
 }

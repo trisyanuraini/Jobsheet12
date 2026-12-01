@@ -1,13 +1,19 @@
 public class PengunjungCafe28 {
-    static void daftarPengunjung(String... namaPengunjung) {
-        System.out.println("Daftar Nama Pengunjung Cafe:");
-        for (int i = 0; i < namaPengunjung.length; i++) {
-            System.out.println("- " + namaPengunjung[i]);
+    static int hitungTotalBelanja   (int... harga) {
+        int total = 0;
+        for (int h : harga) {
+            total += h;
         }
+        return total;
     }
+    
     public static void main(String[] args) {
-        daftarPengunjung("Ali", "Budi", "Citra");
-        daftarPengunjung("Andi");
-        daftarPengunjung("Doni", "Eti", "Fahmi", "Galih");
+        int total1 = hitungTotalBelanja(15000);
+        int total2 = hitungTotalBelanja(15000, 20000, 22000);
+        int total3 = hitungTotalBelanja(12000, 10000, 18000, 15000, 20000);
+
+        System.out.println("Total belanja 1: Rp " + total1);
+        System.out.println("Total belanja 2: Rp " + total2);
+        System.out.println("Total belanja 3: Rp " + total3);
     }
 }

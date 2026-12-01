@@ -39,7 +39,7 @@ public class Kafe28{
         }
 
         if (isMember) {
-            diskon += totalHarga + 10; 
+            diskon += 10; 
         }
 
         return totalHarga * diskon / 100;
